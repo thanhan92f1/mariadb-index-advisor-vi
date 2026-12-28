@@ -1,0 +1,23 @@
+[package]
+name = "mariadb-index-advisor-vi"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT OR Apache-2.0"
+description = "Offline index advisor for MariaDB/MySQL: reads CREATE TABLE DDL and queries, proposes composite indexes (equality, sort, range), finds redundant indexes and unindexed foreign keys, explains in Vietnamese or English"
+repository = "https://github.com/thanhan92f1/mariadb-index-advisor-vi"
+readme = "README.md"
+keywords = ["mariadb", "mysql", "index", "sql", "performance"]
+categories = ["command-line-utilities", "database"]
+exclude = [".github/"]
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlparser = { version = "0.64", features = ["visitor"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
